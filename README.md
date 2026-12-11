@@ -1,7 +1,7 @@
 Progetto "CHI VUOLE ESSERE MILIONARIO"
 
 Autori:
-Mario Eduard
+Mario Eduard\n
 Riccardo Tammaccaro
 
 Mini progetto.

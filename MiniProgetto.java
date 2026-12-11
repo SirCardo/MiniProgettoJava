@@ -10,24 +10,9 @@ public class MiniProgetto {
         
         Scanner input = new Scanner(System.in);
         
-        //chiede input del proprio nome
-        
-        //leggere dal file le domande in maniera random
-        //prima domanda con 4 opzioni
-        //chiedere cosa fare se aiuto bonus o rispondere
-            //if risponde
-                // swtich richiedere un unput di a,b,c,d
-                
-                    //if giusta
-                        //domanda se continuare o fermarsi
-                    //if sbagliata
-                        //prende il montepremi dello scaglione precedente 
-            //bonus
-                //chiedere quale bonus
-                    //logica del bonus
-        
         int contatore = 0;
-                    
+        
+        //leggere dal file le domande in maniera           
         try (Scanner fileReader = new Scanner(new File("domande.csv"))) {
             while (fileReader.hasNextLine()) {
                 String linea = fileReader.nextLine();
@@ -46,6 +31,22 @@ public class MiniProgetto {
                 String risposta4 = campi[5];
                 int rispostaCorretta = Integer.parseInt(campi[6]);
                 
+                
+                //chiede input del proprio nome
+        
+                
+                //prima domanda con 4 opzioni
+                //chiedere cosa fare se aiuto bonus o rispondere
+                    //if risponde
+                        // swtich richiedere un unput di a,b,c,d
+                        
+                            //if giusta
+                                //domanda se continuare o fermarsi
+                            //if sbagliata
+                                //prende il montepremi dello scaglione precedente 
+                    //bonus
+                        //chiedere quale bonus
+                            //logica del bonus
                 
             }
         } catch (FileNotFoundException e) {

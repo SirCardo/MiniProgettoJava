@@ -26,11 +26,17 @@ public class MiniProgetto {
                 //chiedere quale bonus
                     //logica del bonus
         
+        int contatore = 0;
                     
-        try (Scanner fileReader = new Scanner(new File("C:\\Users\\riccardo.tammaccaro\\FondamentiDiInformatica\\FondamentiDiInformatica\\domande.csv"))) {
+        try (Scanner fileReader = new Scanner(new File("domande.csv"))) {
             while (fileReader.hasNextLine()) {
                 String linea = fileReader.nextLine();
                 String[] campi = linea.split(",");
+                
+                //per ignorare la prima linea del file
+                if(contatore++ == 0)
+                    continue;
+                
 
                 int macroScaglione = Integer.parseInt(campi[0]);
                 String domanda = campi[1];
@@ -39,8 +45,6 @@ public class MiniProgetto {
                 String risposta3 = campi[4];
                 String risposta4 = campi[5];
                 int rispostaCorretta = Integer.parseInt(campi[6]);
-                
-                
                 
                 
             }

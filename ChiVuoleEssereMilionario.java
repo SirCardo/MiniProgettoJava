@@ -11,9 +11,6 @@ class Giocatore{
         this.nickname = (!nickname.isBlank() || nickname != null) ? nickname : "Franco";
         this.montepremi = montepremi;
     }
-    
-    
-    
 }
 
 class Domanda{
@@ -34,12 +31,6 @@ class Domanda{
     Domanda(){
         this(0, null, null, 0);
     }
-    
-    /*
-    mostraDomanda(){
-        System.out.println(testoDomanda);
-    } */
-
 }
 
 class GestoreDomanda{
@@ -68,12 +59,13 @@ class GestoreDomanda{
     
     void aggiungiDomanda(Domanda nuovaDomanda){
         
-        if(nuovaDomanda == null)
+        if(nuovaDomanda == null) //controllo se mi passano null come parametro
             return;
         
-        if(cntArrayDomande == domande.length)
+        if(cntArrayDomande == domande.length) //controllo se ha raggiunto il massimo spazio: non faccio più aggiungere domande
             return;
         
+        //TODO: DEBUGGARE QUESTA PARTE DI CODICE PER VEDERE SE FUNZIONA
         switch (nuovaDomanda.macroScaglione) {
             case 0:
                 cntScaglioneZero++;
@@ -113,13 +105,17 @@ class GestoreDomanda{
                 break;
         }
         
+        //ciclo su tutto l'array per fare una domanda random all'infinito
+        //TODO: TROVARE UN MODO PER USCIRE DAL WHILE SE NON CI SONO PIù DOMANDE DA FARE (forse un controllo veloce a tutto l'array sull'attributo 
+            // isUsato? )
         while(true){
-            
+            //Genera un numero random da 0 a quante domande esistono nell'array 
             generaNumeroRandom(0, cntArrayDomande);
             
+            //controllo se la domanda random appartiene allo scaglione attuale e se non è stata già fatta
             if(domande[numRandom].macroScaglione == this.macroScaglione && !domande[numRandom].isUsato){
                 
-                domande[numRandom].isUsato = true;
+                domande[numRandom].isUsato = true; //la flaggo che è stata fatta
                 
                 System.out.println("siamo a domanda " + cntNumeroDomanda + " e allo scaglione: " + macroScaglione);
                 System.out.println(domande[numRandom].testoDomanda);
@@ -146,7 +142,6 @@ class GestoreDomanda{
     
     void mostraRisposte(){
         
-        
         System.out.println(
                 "a) " + domande[numRandom].risposte[0] +
                 "\nb) " + domande[numRandom].risposte[1] +
@@ -158,7 +153,8 @@ class GestoreDomanda{
     
 }
 
-public class ChiVuoleEssereMilionario {       
+public class ChiVuoleEssereMilionario { 
+    //TODO: SPOSTARE QUESTA COME METODO DELLA CLASSE GIOCATORE    
     static String attendiInputUtente(Scanner input){
         
         return input.nextLine();
@@ -178,6 +174,8 @@ public class ChiVuoleEssereMilionario {
         
         GestoreDomanda gd = new GestoreDomanda();
         
+        
+        //TODO: INSERIRE QUESTO BLOCCO DENTRO LA CLASSE GESTOREDOMANDE
         //leggere dal file le domande in maniera           
         try (Scanner fileReader = new Scanner(new File("domande.csv"))) {
             while (fileReader.hasNextLine()) {

@@ -47,6 +47,10 @@ class GestoreDomanda{
     int macroScaglione; //0-2
     int cntArrayDomande; //grandezza dell'array
     int cntNumeroDomanda; //0 - 15
+    int cntScaglioneZero;
+    int cntScaglioneUno;
+    int cntScaglioneDue;
+    int numRandom;
     Domanda[] domande;
     
     GestoreDomanda(int macroScaglione, Domanda[] domande) {
@@ -70,38 +74,59 @@ class GestoreDomanda{
         if(cntArrayDomande == domande.length)
             return;
         
+        switch (nuovaDomanda.macroScaglione) {
+            case 0:
+                cntScaglioneZero++;
+                break;
+            case 1:
+                cntScaglioneUno++;
+                break;
+            case 2:
+                cntScaglioneDue++;
+                break;
+        
+            default:
+                break;
+        }
         
         domande[cntArrayDomande] = nuovaDomanda;
         cntArrayDomande++;
     }
     
     
-    static int generaNumeroRandom(int minIncluso, int maxEscluso){
-        
-        return (int) (Math.random() * (maxEscluso - minIncluso)) + minIncluso;
+    void generaNumeroRandom(int minIncluso, int maxEscluso){
+        this.numRandom = (int) (Math.random() * (maxEscluso - minIncluso)) + minIncluso;
     }
 
     void faiDomanda(){
         
-        for (int i = 0; i < cntArrayDomande; i++) {
+        //in base a quale domanda sono calcolo lo scaglione
+        switch(cntNumeroDomanda){
+            case 0,1,2,3,4:
+                this.macroScaglione = 0;
+                break;
+            case 5,6,7,8,9:
+                this.macroScaglione = 1;
+                break;
+            case 10,11,12,13,14:
+                this.macroScaglione = 2;
+                break;
+        }
+        
+        while(true){
             
-            int numRandom = generaNumeroRandom(0, cntArrayDomande);
+            generaNumeroRandom(0, cntArrayDomande);
             
-            switch(cntNumeroDomanda){
-                case 0,1,2,3,4:
-                    this.macroScaglione = 0;
-                case 5,6,7,8,9:
-                    this.macroScaglione = 1;
-                case 10,11,12,13,14:
-                    this.macroScaglione = 2;
-            }
-            
-            if(domande[i].macroScaglione == this.macroScaglione && !domande[i].isUsato){
+            if(domande[numRandom].macroScaglione == this.macroScaglione && !domande[numRandom].isUsato){
                 
+                domande[numRandom].isUsato = true;
                 
-                
+                System.out.println("siamo a domanda " + cntNumeroDomanda + " e allo scaglione: " + macroScaglione);
+                System.out.println(domande[numRandom].testoDomanda);
+                return;
             }
         }
+        
         //for nell'array domande
             //if(domande.)
         
@@ -119,12 +144,24 @@ class GestoreDomanda{
         
     }
     
+    void mostraRisposte(){
+        
+        
+        System.out.println(
+                "a) " + domande[numRandom].risposte[0] +
+                "\nb) " + domande[numRandom].risposte[1] +
+                "\nc) " + domande[numRandom].risposte[2] +
+                "\nd) " + domande[numRandom].risposte[3]
+            );
+        
+    }
     
 }
 
-public class MiniProgetto {       
-    static void chiediNomeConcorrente(){
+public class ChiVuoleEssereMilionario {       
+    static String attendiInputUtente(Scanner input){
         
+        return input.nextLine();
     }
     
     public static void main(String[] args) {
@@ -134,7 +171,7 @@ public class MiniProgetto {
         
         System.out.print("Presentati: ");
         //chiede input del proprio nome
-        String nomeConcorrente = input.nextLine();
+        String nomeConcorrente = attendiInputUtente(input);
         System.out.println("Ciao " + nomeConcorrente + " benvenuto a chi vuole essere milionario!");
         
         int contatore = 0;
@@ -166,6 +203,15 @@ public class MiniProgetto {
             }
         } catch (FileNotFoundException e) {
             System.out.println("Errore nella lettura del file");
+        }
+        
+        while(gd.cntNumeroDomanda != 15){
+            gd.faiDomanda(); 
+            System.out.println("Scegli una risposta digitando (a,b,c,d): ");
+            gd.mostraRisposte();
+            String risposta = attendiInputUtente(input);
+            System.out.println("la risposta data è: " +risposta);
+            
         }
         
         

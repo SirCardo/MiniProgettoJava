@@ -1,17 +1,17 @@
-Livello,Domanda,Risposta 1,Risposta 2,Risposta 3,Risposta 4,Risposta Corretta
-0,Qual è la capitale dell'Italia?,Roma,Milano,Torino,Napoli,0
-0,Cosa rappresenta il simbolo matematico "π"?,Il numero pi greco,La radice quadrata,L'infinito,Il reciproco di un numero positivo,0
-0,Quanto è lungo il fiume più lungo del mondo (il Rio delle Amazzoni)?,6.315 km,7.062 km,4.135 km,8.679 km,3
-0,Quanti continenti ci sono sulla Terra?,4,6,7,5,2
-1,Quale pianeta è più vicino al Sole?,Mercurio,Venere,Terra,Marte,0
-1,Quale elemento chimico ha simbolo "O"?,Ossigeno,Azoto,Idrogeno,Carbonio,0
-1,Quale grande oceano si trova ad est dell'Africa?,Oceano Atlantico,Oceano Indiano,Oceano Pacifico,Oceano Artico,1
-2,Chi scrisse "Romeo e Giulietta"?,William Shakespeare,Charles Dickens,Jane Austen,Fyodor Dostoevsky,0
-2,Qual è la lingua più parlata al mondo?,Cinese Mandarino,Spagnolo,Inglese,Hindi,2
-2,Quale famosa opera d'arte è esposta alla Galleria degli Uffizi a Firenze?,La Nascita di Venere,La Gioconda,Il David di Michelangelo,La Notte di Raffaello,0
-0,Quanti giorni ha un anno bisestile?,365,366,364,360,1
-0,Che colore si ottiene mescolando il blu e il giallo?,Verde,Rosso,Viola,Arancione,0
-1,Qual è il simbolo chimico dell'oro?,Ag,Au,Fe,Pb,1
-1,In quale anno è caduto il Muro di Berlino?,1985,1991,1979,1989,3
-2,Chi ha affrescato la volta della Cappella Sistina?,Raffaello,Leonardo da Vinci,Michelangelo,Botticelli,2
-2,Quale linguaggio di programmazione è stato creato da James Gosling?,Java,Python,C++,JavaScript,0
+Livello,Domanda,Risposta 1,Risposta 2,Risposta 3,Risposta 4,Risposta Corretta,Suggerimento
+0,Qual è la capitale dell'Italia?,Roma,Milano,Torino,Napoli,0,È la città del Colosseo
+0,Cosa rappresenta il simbolo matematico "π"?,Il numero pi greco,La radice quadrata,L'infinito,Il reciproco di un numero positivo,0,Ha a che fare con la circonferenza di un cerchio
+0,Quanto è lungo il fiume più lungo del mondo (il Rio delle Amazzoni)?,6.315 km,7.062 km,4.135 km,8.679 km,1,Supera di poco i 7000 km
+0,Quanti continenti ci sono sulla Terra?,4,6,7,5,2,Sono più di 6
+0,Quanti giorni ha un anno bisestile?,365,366,364,360,1,Febbraio ha un giorno in più
+0,Che colore si ottiene mescolando il blu e il giallo?,Verde,Rosso,Viola,Arancione,0,È il colore dell'erba
+1,Quale pianeta è più vicino al Sole?,Mercurio,Venere,Terra,Marte,0,Porta il nome del messaggero degli dei
+1,Quale elemento chimico ha simbolo "O"?,Ossigeno,Azoto,Idrogeno,Carbonio,0,È il gas che respiriamo
+1,Quale grande oceano si trova ad est dell'Africa?,Oceano Atlantico,Oceano Indiano,Oceano Pacifico,Oceano Artico,1,Bagna anche le coste del Madagascar
+1,Qual è il simbolo chimico dell'oro?,Ag,Au,Fe,Pb,1,Deriva dal latino aurum
+1,In quale anno è caduto il Muro di Berlino?,1985,1991,1979,1989,3,Era la fine degli anni '80
+2,Chi scrisse "Romeo e Giulietta"?,William Shakespeare,Charles Dickens,Jane Austen,Fyodor Dostoevsky,0,Ha scritto anche Amleto
+2,Qual è la lingua più parlata al mondo?,Cinese Mandarino,Spagnolo,Inglese,Hindi,2,Pensa a chi la usa come seconda lingua in tutto il mondo
+2,Quale famosa opera d'arte è esposta alla Galleria degli Uffizi a Firenze?,La Nascita di Venere,La Gioconda,Il David di Michelangelo,La Notte di Raffaello,0,È un dipinto di Botticelli
+2,Chi ha affrescato la volta della Cappella Sistina?,Raffaello,Leonardo da Vinci,Michelangelo,Botticelli,2,È anche l'autore del David
+2,Quale linguaggio di programmazione è stato creato da James Gosling?,Java,Python,C++,JavaScript,0,Porta il nome di un'isola indonesiana famosa per il caffè

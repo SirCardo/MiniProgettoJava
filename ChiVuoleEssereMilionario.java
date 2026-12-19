@@ -46,6 +46,7 @@ class GestoreDomanda{
     int cntArrayDomande; //grandezza dell'array
     int cntNumeroDomanda; //0 - 15
     
+    //TODO: TROVARE LORO UNO SCOPO OLTRE A CONTARE QUANDE DOMANDE CI SONO PER OGNI SCAGLIONE (PROBABILMENTE SI POSSONO TOGLIERE)
     int cntScaglioneZero;
     int cntScaglioneUno;
     int cntScaglioneDue;

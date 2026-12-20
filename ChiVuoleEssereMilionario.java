@@ -42,6 +42,9 @@ class Domanda{
 
 class GestoreDomanda{
     
+    
+    final static int FIRST_QUESTION = 0;
+    
     int macroScaglione; //0-2
     int cntArrayDomande; //grandezza dell'array
     int cntNumeroDomanda; //0 - 15
@@ -72,7 +75,7 @@ class GestoreDomanda{
         this(0, null);
     }
     
-    //UTILITIES
+    //UTILITIES METHOD
     void leggiDomandeDaCSV(){
         int contatore = -1;
         //leggere dal file le domande in maniera randomica
@@ -167,6 +170,9 @@ class GestoreDomanda{
         
         if(inputFermarsiContinuare == null)
             return false;
+        
+        if(this.cntNumeroDomanda == FIRST_QUESTION)
+            return true;
         
         System.out.println("Vuoi continuare (y/n)");
         
@@ -323,8 +329,6 @@ public class ChiVuoleEssereMilionario {
     
     public static void main(String[] args) {
         
-        final int FIRST_QUESTION = 0;
-        
         Scanner input = new Scanner(System.in);
         GestoreDomanda gestoreDomanda = new GestoreDomanda();
         
@@ -339,9 +343,7 @@ public class ChiVuoleEssereMilionario {
         //continua finchè non sbaglia
         while(isAnsweredWell == true){
             
-            boolean iscontinuare = gestoreDomanda.cntNumeroDomanda == FIRST_QUESTION ? iscontinuare = true : gestoreDomanda.isContinuare(input); 
-            
-            if(!iscontinuare){
+            if(!gestoreDomanda.isContinuare(input)){
                 concorrente.mostraMontepremi();
                 break;
             }
